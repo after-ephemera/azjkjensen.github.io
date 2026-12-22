@@ -73,7 +73,7 @@ Do not put small labels above headings. The heading is enough.
 | --- | --- |
 | `Panel` | A full-width band. `tone` is `paper`, `page` or `ink`, and it sets the button colors inside |
 | `Button` | Solid or `outline`. A link when it has an `href` |
-| `Hero` | The portrait, a short title and the color strip. Home and 404 |
+| `Hero` | The portrait, a short title and the color strip. Home and 404. Never taller than the screen, so the title always shows |
 | `PageTitle` | Title for list pages. Sizes itself so the longest word fits a phone. The slot sits beside it |
 | `Halftone` | The live portrait. `print` is `bust` or `face`, and fewer `dots` is rougher |
 | `Cover` | A post cover, recolored in CSS |

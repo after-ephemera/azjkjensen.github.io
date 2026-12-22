@@ -16,25 +16,28 @@ const { title, dots } = Astro.props;
 </header>
 
 <style>
+  /* Everything is a share of --tall, so the title stays on screen and on the shirt at any window size. */
   header {
+    --nav: 68px;
+    --tall: min(80cqw, 1200px, 100svh - var(--nav));
     position: relative;
     overflow: hidden;
-    height: clamp(500px, 80cqw, 1200px);
+    height: var(--tall);
   }
   header :global(.bust) {
     position: absolute;
-    bottom: -1cqw;
+    bottom: calc(var(--tall) * -0.0125);
     left: calc(50% - 24px);
-    width: min(70cqw, 1040px);
+    width: calc(var(--tall) * 0.87);
     transform: translateX(-50%);
   }
   h1 {
     position: absolute;
-    inset: auto 0 4.5cqw;
+    inset: auto 0 calc(var(--tall) * 0.056);
     padding-right: 48px;
     text-align: center;
     color: var(--bright);
-    font-size: min(10.6cqw, 160px);
+    font-size: calc(var(--tall) * 0.1325);
     line-height: 1;
     pointer-events: none;
   }
@@ -44,12 +47,15 @@ const { title, dots } = Astro.props;
     display: flex;
   }
   @container (max-width: 760px) {
+    header {
+      --tall: min(max(500px, 80cqw), 100svh - var(--nav));
+    }
     header :global(.bust) {
-      width: 98cqw;
+      width: min(98cqw, var(--tall) * 0.87);
     }
     h1 {
-      bottom: 9cqw;
-      font-size: 15.4cqw;
+      bottom: min(9cqw, var(--tall) * 0.07);
+      font-size: min(15.4cqw, var(--tall) * 0.1325);
     }
   }
 </style>

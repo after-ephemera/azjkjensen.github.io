@@ -45,4 +45,14 @@ const links = [
       order: 1;
     }
   }
+  /* Two lines of menu would push the hero title off a small phone. */
+  @container (max-width: 359px) {
+    nav {
+      gap: 0 8px;
+      font-size: 15px;
+    }
+    div {
+      gap: 10px;
+    }
+  }
 </style>
