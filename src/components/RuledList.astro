@@ -1,0 +1,26 @@
+---
+interface Props {
+  /** Trusted HTML, one entry per item. */
+  items: string[];
+}
+---
+
+<div class="prose">
+  <ul>
+    {Astro.props.items.map((item) => <li><Fragment set:html={item} /></li>)}
+  </ul>
+</div>
+
+<style>
+  .prose ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 24px 48px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  @container (min-width: 1200px) {
+    li:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

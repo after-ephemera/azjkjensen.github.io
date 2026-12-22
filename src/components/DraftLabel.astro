@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** Fills the width, for the top of a draft's own page. */
+  bar?: boolean;
+}
+const { bar = false } = Astro.props;
+---
+
+{bar ? <p class="display bar"><span class="wrap">draft, only visible in dev</span></p> : <span class="display">draft</span>}
+
+<style>
+  .display {
+    display: block;
+    width: fit-content;
+    padding: 4px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 24px;
+  }
+  .bar {
+    width: auto;
+    padding: 14px 0;
+    font-size: clamp(28px, 4cqw, 54px);
+  }
+  .bar span {
+    display: block;
+  }
+</style>

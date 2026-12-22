@@ -1,0 +1,27 @@
+---
+import PageTitle from '../../../components/PageTitle.astro';
+import PostGrid from '../../../components/PostGrid.astro';
+import Base from '../../../layouts/Base.astro';
+import { getPosts, taxonomies, terms } from '../../../lib/posts';
+import { breadcrumbs } from '../../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getPosts();
+  return taxonomies.flatMap((taxonomy) => terms(all, taxonomy).map(([term, posts]) => ({ params: { taxonomy, term }, props: { posts } })));
+}
+const { taxonomy, term } = Astro.params;
+const path = `/${taxonomy}/${term}/`;
+---
+
+<Base title={term} feed={`${path}index.xml`} schema={[breadcrumbs([taxonomy, `/${taxonomy}/`], [term, path])]}>
+  <div class="wrap">
+    <PageTitle title={term}><a class="quiet-link" href={`/${taxonomy}/`}>all {taxonomy}</a></PageTitle>
+    <PostGrid posts={Astro.props.posts} />
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    padding-bottom: 72px;
+  }
+</style>

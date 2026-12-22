@@ -1,0 +1,45 @@
+---
+import { author, socials } from '../site';
+import FitLines from './FitLines.astro';
+import Panel from './Panel.astro';
+---
+
+<Panel tone="ink" as="footer">
+  <FitLines items={['reach out']} as="h2" />
+  <ul>
+    {socials.map(({ name, href }) => <li><a class="display" href={href} target="_blank" rel="me noopener">{name}</a></li>)}
+  </ul>
+  <div class="prose">
+    <slot />
+    <p>{author.name}. Posts are usually about the future of technology, building infrastructure systems, and privacy.</p>
+  </div>
+</Panel>
+
+<style>
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 44px;
+    padding-top: 18px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(28px, 4.2cqw, 60px);
+  }
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 0.12em;
+    }
+  }
+  .prose {
+    max-width: 56ch;
+    padding-top: 26px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+</style>

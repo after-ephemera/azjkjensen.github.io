@@ -1,0 +1,81 @@
+---
+import type { Post } from '../lib/posts';
+import Cover from './Cover.astro';
+import DraftLabel from './DraftLabel.astro';
+
+interface Props {
+  post: Post;
+  /** Columns out of six. `lead` takes the full width, with the cover beside a large title. */
+  span?: 2 | 3 | 'lead';
+  heading?: 'h2' | 'h3' | undefined;
+}
+const { post, span = 2, heading: Heading = 'h2' } = Astro.props;
+---
+
+<a class:list={['card', `span-${span}`]} href={post.href} data-side={post.side}>
+  <Cover id={post.id} eager={span === 'lead'} />
+  <span class="words">
+    {post.draft && <DraftLabel />}
+    <Heading class="display">{post.title}</Heading>
+    {span === 'lead' && post.description && <span class="about">{post.description}</span>}
+    <span class="meta">{post.dateLabel}, {post.minutes} min read</span>
+  </span>
+</a>
+
+<style>
+  .card,
+  .words,
+  .about,
+  .meta {
+    display: block;
+  }
+  h2,
+  h3 {
+    padding-top: 14px;
+    font-size: clamp(27px, 2.7cqw, 38px);
+  }
+  .meta {
+    padding-top: 2px;
+  }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-3 {
+    grid-column: span 3;
+  }
+  .span-3 :is(h2, h3) {
+    font-size: clamp(28px, 3.6cqw, 52px);
+  }
+  .span-lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 28px 48px;
+    align-items: end;
+  }
+  .span-lead :is(h2, h3) {
+    padding-top: 0;
+    font-size: clamp(44px, 6.6cqw, 96px);
+    line-height: 1.04;
+  }
+  .about {
+    max-width: 40ch;
+    padding: 14px 0 10px;
+    font-size: clamp(18px, 1.7cqw, 22px);
+    text-wrap: pretty;
+  }
+  @media (hover: hover) {
+    .card:hover :global(img) {
+      transform: scale(1.06);
+    }
+  }
+  @container (max-width: 760px) {
+    .card {
+      grid-column: auto;
+    }
+    .span-lead {
+    grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

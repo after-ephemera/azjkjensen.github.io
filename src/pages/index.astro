@@ -1,0 +1,66 @@
+---
+import Button from '../components/Button.astro';
+import Hero from '../components/Hero.astro';
+import Panel from '../components/Panel.astro';
+import PostCard from '../components/PostCard.astro';
+import PostGrid from '../components/PostGrid.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const [latest, ...older] = await getPosts();
+---
+
+<Base picker={false}>
+  <Hero title="not kidding" dots={92} />
+  <Panel tone="ink">
+    <p class="intro">my name is Jk and i build systems. I work at the intersection of emerging technology and infrastructure.</p>
+  </Panel>
+  <Panel class="writing">
+    {latest && <PostCard post={latest} span="lead" />}
+    <PostGrid posts={older.slice(0, 5)} />
+    <div><Button href="/posts/">all writing</Button></div>
+  </Panel>
+  <Panel tone="page" class="about">
+    <h2 class="display">about me</h2>
+    <div>
+      <p>I work at the intersection of emerging technology and infrastructure, with an emphasis on scalability, reliability, security, and engineering velocity.</p>
+      <Button href="/about/">more about me</Button>
+    </div>
+  </Panel>
+</Base>
+
+<style>
+  .intro {
+    max-width: 18em;
+    font-size: clamp(30px, 4.6cqw, 66px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :global(.writing) {
+    display: grid;
+    gap: 52px;
+  }
+  :global(.wrap.about) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 64px;
+    align-items: end;
+  }
+  h2 {
+    font-size: clamp(64px, 12cqw, 190px);
+    line-height: 1.02;
+  }
+  div > p:not(.intro) {
+    margin-bottom: 24px;
+    font-size: clamp(20px, 2cqw, 25px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  @container (max-width: 760px) {
+    :global(.wrap.about) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

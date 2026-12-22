@@ -1,0 +1,53 @@
+---
+interface Props {
+  id: string;
+  eager?: boolean;
+  class?: string;
+}
+const { id, eager = false, class: className } = Astro.props;
+---
+
+<span class:list={['cover', className]}>
+  <img
+    src={`/covers/${id}.webp`}
+    width="800"
+    height="600"
+    alt=""
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</span>
+
+<style>
+  /* The file is black dots on white. Multiply turns the white into stock, and lighten turns the black into dot. */
+  .cover {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 4 / 3;
+    background: #fff;
+  }
+  .cover::before,
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cover::before {
+    background: var(--stock);
+    mix-blend-mode: multiply;
+  }
+  .cover::after {
+    background: var(--dot);
+    mix-blend-mode: lighten;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--slow) var(--ease);
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { defaultTheme, themes } from '../design/themes';
+
+interface Props {
+  /** row sits in the nav bar. strip runs down the edge of a hero. */
+  shape?: 'row' | 'strip';
+}
+const { shape = 'row' } = Astro.props;
+---
+
+<div class:list={['picker', 'needs-js', shape]} role="group" aria-label="Color theme">
+  {
+    themes.map(({ id, name }) => (
+      <button type="button" data-swatch={id} data-pick-theme={id} aria-label={name} aria-pressed={id === defaultTheme.id ? 'true' : 'false'}>
+        <i />
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+  }
+  i {
+    border-radius: 50%;
+    transition: transform var(--fast) var(--ease);
+  }
+
+  .row {
+    display: flex;
+  }
+  .row button {
+    width: 44px;
+    height: 44px;
+  }
+  .row i {
+    width: 24px;
+    height: 24px;
+    border: 2px solid currentColor;
+    background: linear-gradient(135deg, var(--paper) 50%, var(--ink) 50%);
+  }
+  .row [aria-pressed='true'] i {
+    transform: scale(1.42);
+  }
+
+  .strip {
+    --strip-line: var(--ink);
+    display: flex;
+    flex-direction: column;
+    width: clamp(44px, 5cqw, 72px);
+  }
+  .strip button {
+    flex: 1;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--strip-line);
+  }
+  .strip button:focus-visible {
+    outline-offset: -5px;
+    outline-color: var(--ink);
+  }
+  .strip i {
+    width: 18px;
+    height: 18px;
+    background: var(--ink);
+    transform: scale(0.55);
+  }
+  .strip [aria-pressed='true'] i {
+    transform: scale(1.35);
+  }
+
+  @media (hover: hover) {
+    .row button:not([aria-pressed='true']):hover i {
+      transform: scale(1.25);
+    }
+    .strip button:not([aria-pressed='true']):hover i {
+      transform: scale(1);
+    }
+  }
+  @container (max-width: 760px) {
+    .row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      width: 100%;
+    }
+    .row button {
+      width: 100%;
+    }
+  }
+</style>

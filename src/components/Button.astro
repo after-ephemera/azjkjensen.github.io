@@ -1,0 +1,34 @@
+---
+interface Props {
+  /** Makes it a link. */
+  href?: string;
+  outline?: boolean;
+}
+const { href, outline = false } = Astro.props;
+const look = ['button', { outline }];
+---
+
+{href ? <a class:list={look} href={href}><slot /></a> : <button type="button" class:list={look}><slot /></button>}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 24px;
+    background: var(--button, var(--ink));
+    color: var(--button-label, var(--paper));
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform var(--fast) var(--ease);
+  }
+  .outline {
+    background: none;
+    color: var(--button, var(--ink));
+    box-shadow: inset 0 0 0 3px;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+</style>

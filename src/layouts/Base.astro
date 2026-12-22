@@ -1,0 +1,115 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/instrument-sans/wght-italic.css';
+import '../design/base.css';
+import '../design/prose.css';
+import anton from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import instrument from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { defaultTheme, themeCss, themes } from '../design/themes';
+import { siteSchema } from '../lib/schema';
+import { author, site } from '../site';
+
+interface Props {
+  /** Left out on the home page. */
+  title?: string;
+  description?: string;
+  image?: string;
+  /** Set on posts. */
+  article?: { published: Date; tags: string[] };
+  schema?: object[];
+  feed?: string;
+  picker?: boolean;
+  listed?: boolean;
+}
+const {
+  title,
+  description = site.description,
+  image = '/og/site.png',
+  article,
+  schema = [],
+  feed = '/index.xml',
+  picker = true,
+  listed = true,
+} = Astro.props;
+
+const fullTitle = title ? `${title} - ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+const themeIds = themes.map((theme) => theme.id);
+---
+
+<!doctype html>
+<html lang="en-us" data-theme={defaultTheme.id} data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author.name} />
+    <meta name="robots" content={listed ? 'index,follow,max-image-preview:large' : 'noindex'} />
+    <meta name="theme-color" content={defaultTheme.light.paper} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" href={feed} title={site.name} />
+    <link rel="preload" href={anton} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrument} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content="en_us" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {
+      article && (
+        <>
+          <meta property="article:published_time" content={article.published.toISOString()} />
+          <meta property="article:author" content={author.name} />
+          {article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+        </>
+      )
+    }
+    {[...siteSchema, ...schema].map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
+
+    <style is:inline set:html={themeCss}></style>
+    <script is:inline define:vars={{ themeIds }}>
+      // Runs before first paint, so a saved color never flashes pink.
+      const root = document.documentElement;
+      root.classList.add('js');
+      let theme, mode;
+      try {
+        theme = localStorage.getItem('theme');
+        mode = localStorage.getItem('mode');
+      } catch {}
+      if (themeIds.includes(theme)) root.dataset.theme = theme;
+      if (mode !== 'light' && mode !== 'dark') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.mode = mode;
+    </script>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip" href="#content">skip to content</a>
+      <Nav picker={picker} />
+      <main id="content" tabindex="-1"><slot /></main>
+      <Footer><slot name="footer" /></Footer>
+    </div>
+    <script>
+      import '../design/theme-switch';
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

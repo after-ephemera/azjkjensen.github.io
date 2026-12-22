@@ -1,0 +1,36 @@
+---
+import { widthOf } from '../lib/display-type';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+// A long tag name still has to fit on a phone.
+const longest = Math.max(...title.split(/(?<=-)|\s/).map(widthOf));
+---
+
+<header>
+  <h1 class="display" style={`--longest:${longest.toFixed(2)}`}>{title}</h1>
+  <slot />
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 40px;
+    padding: 20px 0 34px;
+  }
+  h1 {
+    --most: 17cqw;
+    font-size: min(var(--most), 270px, (100cqw - 2 * var(--gutter)) / var(--longest));
+    line-height: 1;
+  }
+  @container (max-width: 760px) {
+    h1 {
+      --most: 27cqw;
+    }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+import { getEntry } from 'astro:content';
+import FitLines from '../../components/FitLines.astro';
+import Halftone from '../../components/Halftone.astro';
+import HeadlineList from '../../components/HeadlineList.astro';
+import Panel from '../../components/Panel.astro';
+import RuledList from '../../components/RuledList.astro';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbs } from '../../lib/schema';
+import { splitSections } from '../../lib/sections';
+
+const entry = await getEntry('about', '_index');
+if (!entry?.rendered) throw new Error('content/about/_index.md is missing');
+
+const sections = splitSections(entry.rendered.html);
+const intro = sections.take('');
+const site = sections.take('this site');
+const me = sections.take('about me');
+const tidbits = sections.take('tidbits');
+const favorites = sections.take('favorites');
+const works = sections.take('works that inform how I live and work');
+const priorities = sections.take('life priorities');
+const things = sections.take('things');
+const music = sections.take('music');
+const dislikes = sections.take('anti-favorites');
+const religion = sections.take('religion');
+const contact = sections.take('reach out');
+const { title } = entry.data;
+---
+
+<Base title={title} feed="/about/index.xml" schema={[breadcrumbs(['About', '/about/'])]}>
+  <header class="wrap">
+    <div>
+      <h1 class="display">{title}</h1>
+      {intro && <div class="lead" set:html={intro.html} />}
+    </div>
+    <Halftone print="face" dots={84} />
+  </header>
+
+  <Panel tone="page" class="stack">
+    <div class="pair">
+      {[site, me].map((s) => s && (
+        <section>
+          <h2 id={s.id} class="display title">{s.title}</h2>
+          <div class="prose" set:html={s.html} />
+        </section>
+      ))}
+    </div>
+    {tidbits && (
+      <section>
+        <h2 id={tidbits.id} class="display title">{tidbits.title}</h2>
+        <RuledList items={tidbits.items} />
+      </section>
+    )}
+  </Panel>
+
+  {works && (
+    <Panel>
+      <h2 id={favorites?.id} class="display huge">favorites</h2>
+      <h3 id={works.id} class="lead">{works.title}</h3>
+      <HeadlineList items={works.items} />
+    </Panel>
+  )}
+  {priorities && (
+    <Panel tone="ink">
+      <h3 id={priorities.id} class="lead">{priorities.title}</h3>
+      <FitLines items={priorities.items} />
+    </Panel>
+  )}
+  {things && (
+    <Panel tone="page">
+      <h3 id={things.id} class="display title">{things.title}</h3>
+      <div class="prose narrow" set:html={things.before} />
+      <RuledList items={things.items} />
+    </Panel>
+  )}
+  {music && (
+    <Panel>
+      <h3 id={music.id} class="display title">{music.title}</h3>
+      <div class="lead" set:html={music.before} />
+      <FitLines items={music.items} separator="+" />
+      <div class="prose narrow after" set:html={music.after} />
+    </Panel>
+  )}
+  <Panel tone="page" class="pair">
+    {dislikes && (
+      <section>
+        <h2 id={dislikes.id} class="display title">{dislikes.title}</h2>
+        <HeadlineList items={dislikes.items} />
+      </section>
+    )}
+    {religion && (
+      <section>
+        <h2 id={religion.id} class="display title">{religion.title}</h2>
+        <div class="prose" set:html={religion.html} />
+      </section>
+    )}
+  </Panel>
+  {sections.rest().map((s) => (
+    <Panel tone="page">
+      <h2 id={s.id} class="display title">{s.title}</h2>
+      <div class="prose narrow" set:html={s.html} />
+    </Panel>
+  ))}
+
+  {contact && <div slot="footer" id={contact.id} set:html={contact.html} />}
+</Base>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: end;
+    overflow: hidden;
+  }
+  header > div {
+    padding-bottom: 44px;
+  }
+  header :global(halftone-print) {
+    margin-bottom: -2px;
+  }
+  h1 {
+    margin-bottom: 16px;
+    font-size: clamp(100px, 19cqw, 300px);
+    line-height: 0.98;
+  }
+  .huge {
+    margin-bottom: 14px;
+    font-size: clamp(64px, 12cqw, 190px);
+    line-height: 1.02;
+  }
+  .title {
+    margin-bottom: 22px;
+  }
+  .lead {
+    margin-bottom: 16px;
+  }
+  .lead :global(em) {
+    font-style: normal;
+  }
+  .narrow {
+    max-width: var(--measure);
+    margin-bottom: 28px;
+  }
+  .after {
+    margin: 26px 0 0;
+  }
+  .stack :global(section) {
+    margin: 0;
+  }
+  :global(.wrap.stack) {
+    display: grid;
+    gap: 56px;
+  }
+  .pair,
+  :global(.wrap.pair) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 48px 64px;
+    align-items: start;
+  }
+  @container (max-width: 760px) {
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

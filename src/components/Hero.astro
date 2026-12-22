@@ -1,0 +1,55 @@
+---
+import Halftone from './Halftone.astro';
+import ThemePicker from './ThemePicker.astro';
+
+interface Props {
+  title: string;
+  dots: number;
+}
+const { title, dots } = Astro.props;
+---
+
+<header>
+  <Halftone print="bust" dots={dots} class="bust" />
+  <h1 class="display">{title}</h1>
+  <div class="edge"><ThemePicker shape="strip" /></div>
+</header>
+
+<style>
+  header {
+    position: relative;
+    overflow: hidden;
+    height: clamp(500px, 80cqw, 1200px);
+  }
+  header :global(.bust) {
+    position: absolute;
+    bottom: -1cqw;
+    left: calc(50% - 24px);
+    width: min(70cqw, 1040px);
+    transform: translateX(-50%);
+  }
+  h1 {
+    position: absolute;
+    inset: auto 0 4.5cqw;
+    padding-right: 48px;
+    text-align: center;
+    color: var(--bright);
+    font-size: min(10.6cqw, 160px);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .edge {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+  }
+  @container (max-width: 760px) {
+    header :global(.bust) {
+      width: 98cqw;
+    }
+    h1 {
+      bottom: 9cqw;
+      font-size: 15.4cqw;
+    }
+  }
+</style>

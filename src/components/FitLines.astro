@@ -1,0 +1,34 @@
+---
+import { packLines, widthOf } from '../lib/display-type';
+
+interface Props {
+  /** Short items. Neighbors share a line when that makes the lines closer in size. */
+  items: string[];
+  separator?: string;
+  as?: 'h2' | 'p';
+}
+const { items, separator = '', as: Tag = 'p' } = Astro.props;
+const joint = separator ? ` ${separator} ` : ' ';
+const lines = packLines(items, joint).map((line) => {
+  const text = line.join(joint);
+  // Leaves half a percent spare, so rounding never makes a line overflow.
+  return { text, size: `${(99.5 / widthOf(text)).toFixed(3)}cqw` };
+});
+---
+
+<div class="fit">
+  <Tag class="display">
+    {lines.map(({ text, size }) => <><span style={`font-size:${size}`}>{text}</span>{' '}</>)}
+  </Tag>
+</div>
+
+<style>
+  .fit {
+    container-type: inline-size;
+  }
+  span {
+    display: block;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+</style>

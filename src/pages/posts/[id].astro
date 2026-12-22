@@ -1,0 +1,191 @@
+---
+import { render } from 'astro:content';
+import Button from '../../components/Button.astro';
+import Comments from '../../components/Comments.astro';
+import Cover from '../../components/Cover.astro';
+import DraftLabel from '../../components/DraftLabel.astro';
+import Panel from '../../components/Panel.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, nextPost, summary } from '../../lib/posts';
+import { breadcrumbs, postSchema } from '../../lib/schema';
+import { author } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, next: nextPost(posts, post) } }));
+}
+const { post, next } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const contents = headings.filter((h) => h.depth === 2);
+---
+
+<Base
+  title={post.draft ? `DRAFT ${post.title}` : post.title}
+  description={summary(post)}
+  image={`/og/${post.id}.png`}
+  article={{ published: post.date, tags: post.tags }}
+  schema={[postSchema(post), breadcrumbs(['Posts', '/posts/'], [post.title, post.href])]}
+>
+  <article>
+    {post.draft && <DraftLabel bar />}
+    <Cover id={post.id} eager class="band" />
+    <header class="wrap">
+      <h1 class="display">{post.title}</h1>
+      <p class="facts">
+        <time datetime={post.date.toISOString()}>{post.dateLabel}</time>
+        <span>{post.minutes} min read</span>
+        {post.categories.map((name) => <a href={`/categories/${name}/`}>{name}</a>)}
+      </p>
+    </header>
+    <Panel tone="page" as="div" class="columns">
+      <nav aria-label="Contents">
+        {contents.length > 1 && contents.map((h) => <a class="quiet-link" href={`#${h.slug}`}>{h.text}</a>)}
+      </nav>
+      <div>
+        <div class="prose body"><Content /></div>
+        <footer>
+          {
+            post.tags.length > 0 && (
+              <ul aria-label="Tags">
+                {post.tags.map((tag) => <li><a class="display" href={`/tags/${tag}/`}>{tag}</a></li>)}
+              </ul>
+            )
+          }
+          <p>{author.bio}</p>
+          <div class="actions">
+            <Button href="/about/">more about me</Button>
+            <Comments path={post.href} />
+          </div>
+        </footer>
+      </div>
+    </Panel>
+  </article>
+  <a class="next wrap" href={next.href}>
+    <span class="meta">Next post</span>
+    {next.draft && <DraftLabel />}
+    <span class="display title-line">{next.title}</span>
+  </a>
+</Base>
+
+<script>
+  import '../../design/copy-code';
+</script>
+
+<style>
+  article :global(.band) {
+    aspect-ratio: auto;
+    height: clamp(220px, 38cqw, 620px);
+  }
+  h1 {
+    padding-top: 26px;
+    font-size: clamp(48px, 9.6cqw, 156px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 30px;
+    padding: 12px 0 18px;
+    font-size: clamp(17px, 1.7cqw, 22px);
+    font-weight: 600;
+  }
+  .facts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  article :global(.columns) {
+    display: grid;
+    grid-template-columns: minmax(0, 230px) minmax(0, var(--measure));
+    gap: 32px 80px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+  nav a {
+    min-height: 24px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .body > :global(p:first-child) {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+  article footer {
+    display: grid;
+    gap: 28px;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: var(--rule-heavy) solid;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 24px;
+    min-height: 44px;
+    font-size: 25px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .actions > :global(.comments:has(iframe)) {
+    flex-basis: 100%;
+  }
+  .next {
+    display: block;
+    padding-block: 20px 44px;
+  }
+  .next > .meta,
+  .next > .title-line {
+    display: block;
+  }
+  .next .title-line {
+    padding-top: 4px;
+    font-size: clamp(34px, 4.95cqw, 80px);
+    line-height: 1.14;
+  }
+  @media (hover: hover) {
+    ul a:hover,
+    .next:hover .title-line {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 0.12em;
+    }
+  }
+  @container (max-width: 760px) {
+    article :global(.columns) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    nav {
+      position: static;
+      gap: 0;
+    }
+    nav a {
+      min-height: 44px;
+    }
+    nav:empty {
+      display: none;
+    }
+    .body > :global(p:first-child) {
+      font-size: 21px;
+    }
+  }
+</style>

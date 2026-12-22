@@ -1,0 +1,144 @@
+---
+import Button from '../components/Button.astro';
+import Cover from '../components/Cover.astro';
+import FitLines from '../components/FitLines.astro';
+import Halftone from '../components/Halftone.astro';
+import HeadlineList from '../components/HeadlineList.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Panel from '../components/Panel.astro';
+import PostCard from '../components/PostCard.astro';
+import RuledList from '../components/RuledList.astro';
+import { contrast, themes, tokens } from '../design/themes';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const [post] = await getPosts();
+const roles = [
+  ['paper', 'loud background'],
+  ['ink', 'type, rules and buttons on paper'],
+  ['page', 'quiet background for reading'],
+  ['text', 'type on page'],
+  ['stock', 'behind the dots'],
+  ['dot', 'the dots'],
+  ['bright', 'type printed over dark dots'],
+];
+const ratios = themes.map((theme) => {
+  const [light, dark] = (['light', 'dark'] as const).map((mode) => {
+    const t = tokens(theme, mode);
+    return `${contrast(t.paper, t.ink).toFixed(1)} and ${contrast(t.page, t.text).toFixed(1)}`;
+  });
+  return { name: theme.name, light, dark };
+});
+---
+
+<Base title="design" description="The parts this site is built from." listed={false}>
+  <div class="wrap">
+    <PageTitle title="design" />
+    <p class="lead">Every part of the site, live. Change the color or mode above and all of it follows. The rules are in DESIGN.md.</p>
+  </div>
+
+  <Panel>
+    <h2 class="display title">color</h2>
+    <ul class="roles">
+      {roles.map(([name, use]) => <li><i style={`background:var(--${name})`} /><strong>{name}</strong><span>{use}</span></li>)}
+    </ul>
+  </Panel>
+
+  <Panel tone="page">
+    <h2 class="display title">contrast</h2>
+    <div class="prose">
+      <table>
+        <thead><tr><th>Theme</th><th>Light, paper and page</th><th>Dark, paper and page</th></tr></thead>
+        <tbody>{ratios.map((r) => <tr><td>{r.name}</td><td>{r.light}</td><td>{r.dark}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </Panel>
+
+  <Panel>
+    <h2 class="display title">type</h2>
+    <p class="display title">display title</p>
+    <p class="display headline">display headline</p>
+    <p class="lead">Lead text introduces a page or a section.</p>
+    <p>Body text is Instrument Sans.</p>
+    <p class="meta">Meta text holds dates and reading times.</p>
+  </Panel>
+
+  <Panel tone="ink">
+    <h2 class="display title">fit lines</h2>
+    <FitLines items={['short', 'items', 'share a line', 'and every line', 'fills the width']} />
+  </Panel>
+
+  <Panel tone="page">
+    <h2 class="display title">halftone</h2>
+    <div class="pair">
+      <Halftone print="face" dots={84} />
+      {post && <Cover id={post.id} />}
+    </div>
+  </Panel>
+
+  <div class="tones">
+    {(['paper', 'page', 'ink'] as const).map((tone) => (
+      <Panel tone={tone} as="div" class="buttons">
+        <h2 class="display headline">{tone} panel</h2>
+        <Button href="#content">solid button</Button>
+        <Button outline>outline button</Button>
+      </Panel>
+    ))}
+  </div>
+
+  <Panel>
+    <h2 class="display title">lists</h2>
+    <HeadlineList items={['headline list', 'for short names']} />
+  </Panel>
+  <Panel tone="page">
+    <RuledList items={['A ruled list holds sentences.', 'Each item starts with a rule.', 'It makes its own columns.']} />
+  </Panel>
+
+  {post && (
+    <Panel>
+      <h2 class="display title">post card</h2>
+      <PostCard post={post} span="lead" heading="h3" />
+    </Panel>
+  )}
+</Base>
+
+<style>
+  .headline {
+    font-size: var(--size-headline);
+  }
+  .title {
+    margin-bottom: 22px;
+  }
+  .roles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 24px;
+  }
+  .roles :is(i, strong, span) {
+    display: block;
+  }
+  .roles i {
+    height: 110px;
+    margin-bottom: 10px;
+    border: var(--rule) solid var(--ink);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 28px;
+    align-items: end;
+  }
+  .tones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  }
+  .tones :global(.buttons) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tones h2 {
+    flex-basis: 100%;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import type { Post } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: Post[];
+  heading?: 'h2' | 'h3' | undefined;
+}
+const { posts, heading } = Astro.props;
+
+/** Rows of two and three take turns, and every row is full whatever the number of posts. */
+function spans(count: number): (2 | 3 | 'lead')[] {
+  if (count === 1) return ['lead'];
+  const out: (2 | 3)[] = [];
+  let wide = true;
+  while (out.length < count) {
+    const left = count - out.length;
+    if (left === 3) wide = false;
+    if (left === 2 || left === 4) wide = true;
+    out.push(...(wide ? ([3, 3] as const) : ([2, 2, 2] as const)));
+    wide = !wide;
+  }
+  return out;
+}
+const layout = spans(posts.length);
+---
+
+<div class="grid">
+  {posts.map((post, i) => <PostCard post={post} span={layout[i]!} heading={heading} />)}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 44px 28px;
+  }
+  /* A filter breaks the rows, so filtered cards all take one size. */
+  .grid[data-filtered] :global(.card) {
+    grid-column: span 2;
+  }
+  @container (max-width: 760px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+    }
+    .grid[data-filtered] :global(.card) {
+      grid-column: auto;
+    }
+  }
+</style>

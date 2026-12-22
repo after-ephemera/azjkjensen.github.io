@@ -1,0 +1,42 @@
+---
+import { site } from '../site';
+import Button from './Button.astro';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<!-- Disqus loads its own scripts and trackers, so it waits for a click. -->
+<div class="comments needs-js" data-disqus={site.disqus} data-path={path} data-url={new URL(path, site.url).href}>
+  <Button outline>show comments</Button>
+  <div id="disqus_thread"></div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-disqus]');
+  const button = box?.querySelector('button');
+  button?.addEventListener('click', () => {
+    const { disqus, path, url } = box!.dataset;
+    Object.assign(window, {
+      disqus_config(this: { page: { url?: string; identifier?: string } }) {
+        // Same identifier Hugo used, so existing threads stay attached.
+        this.page.url = url!;
+        this.page.identifier = path!;
+      },
+    });
+    const script = document.createElement('script');
+    script.src = `https://${disqus}.disqus.com/embed.js`;
+    script.dataset['timestamp'] = String(Date.now());
+    button.disabled = true;
+    button.textContent = 'loading comments';
+    script.addEventListener('load', () => button.remove());
+    script.addEventListener('error', () => {
+      script.remove();
+      button.disabled = false;
+      button.textContent = 'comments did not load, try again';
+    });
+    document.head.append(script);
+  });
+</script>

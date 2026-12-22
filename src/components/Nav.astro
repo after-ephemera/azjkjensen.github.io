@@ -1,0 +1,48 @@
+---
+import ThemePicker from './ThemePicker.astro';
+
+interface Props {
+  /** Off when the page already shows the picker in its hero. */
+  picker?: boolean;
+}
+const { picker = true } = Astro.props;
+const links = [
+  { label: 'writing', href: '/posts/' },
+  { label: 'about', href: '/about/' },
+];
+---
+
+<nav class="wrap" aria-label="Main">
+  <a class="quiet-link" href="/">jk jensen</a>
+  {picker && <ThemePicker />}
+  <div>
+    {
+      links.map(({ label, href }) => (
+        <a class="quiet-link" href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+    <button type="button" class="quiet-link needs-js" data-toggle-mode>dark mode</button>
+  </div>
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 20px;
+    padding-block: 12px;
+  }
+  div {
+    display: flex;
+    gap: clamp(14px, 2.2cqw, 28px);
+  }
+  @container (max-width: 760px) {
+    nav :global(.picker) {
+      order: 1;
+    }
+  }
+</style>

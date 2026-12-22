@@ -1,0 +1,23 @@
+---
+import PostFilter from '../../components/PostFilter.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { breadcrumbs } from '../../lib/schema';
+
+const posts = await getPosts();
+---
+
+<Base title="writing" feed="/posts/index.xml" schema={[breadcrumbs(['Posts', '/posts/'])]}>
+  <div class="wrap">
+    <PageTitle title="writing"><PostFilter /></PageTitle>
+    <PostGrid posts={posts} />
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    padding-bottom: 72px;
+  }
+</style>

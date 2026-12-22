@@ -1,0 +1,32 @@
+---
+interface Props {
+  /** Trusted HTML, one entry per item. */
+  items: string[];
+}
+---
+
+<ul>
+  {Astro.props.items.map((item) => <li class="display"><Fragment set:html={item} /></li>)}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+  }
+  li {
+    padding: 5px 0;
+    font-size: var(--size-headline);
+    line-height: 1.12;
+  }
+  li :global(a) {
+    display: inline-block;
+    min-width: 24px;
+  }
+  @media (hover: hover) {
+    li :global(a:hover) {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 0.12em;
+    }
+  }
+</style>

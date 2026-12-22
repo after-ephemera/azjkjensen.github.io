@@ -1,0 +1,176 @@
+/* Markdown output. The only place that styles bare tags inside content. */
+.prose {
+  font-size: 19px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.prose > * + * {
+  margin-top: 22px;
+}
+.prose p {
+  text-wrap: pretty;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+@media (hover: hover) {
+  .prose a:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+.prose :is(h2, h3, h4) {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+}
+.prose :is(h2, h3, h4) strong {
+  font-weight: inherit;
+}
+.prose h2 {
+  font-size: clamp(32px, 3.4cqw, 44px);
+}
+.prose h3 {
+  font-size: clamp(25px, 2.4cqw, 31px);
+}
+.prose h4 {
+  font-size: 22px;
+}
+.prose > * + h2 {
+  margin-top: 54px;
+}
+.prose > * + :is(h3, h4) {
+  margin-top: 40px;
+}
+.prose ul {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.prose ul > li {
+  border-top: var(--rule) solid;
+  padding-top: 12px;
+}
+.prose :is(li, ol) ul {
+  gap: 6px;
+  margin-top: 8px;
+}
+.prose :is(li, ol) ul > li {
+  border: 0;
+  padding: 0 0 0 1.1em;
+  position: relative;
+}
+.prose :is(li, ol) ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.prose ol {
+  padding-left: 1.7em;
+  display: grid;
+  gap: 10px;
+}
+.prose ol > li {
+  padding-left: 0.3em;
+}
+.prose ol > li::marker {
+  font-family: var(--font-display);
+}
+.prose blockquote {
+  border-left: var(--rule-heavy) solid;
+  padding-left: 24px;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.prose blockquote > * + * {
+  margin-top: 12px;
+}
+.prose code {
+  font-family: var(--font-code);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.prose .code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  border: 2px solid;
+}
+.prose .code button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 10px;
+  background: var(--text);
+  color: var(--page);
+  user-select: none;
+  transition: transform var(--fast) var(--ease);
+}
+.prose .code svg {
+  width: 22px;
+  height: 22px;
+}
+.prose .code [data-copy=''] svg + svg,
+.prose .code [data-copy='done'] svg:first-child {
+  display: none;
+}
+.prose .code button:active {
+  transform: scale(0.97);
+}
+.prose pre code {
+  overflow-wrap: normal;
+  font-size: 1em;
+}
+.prose .footnotes {
+  display: grid;
+  gap: 22px;
+  margin-top: 54px;
+}
+.prose hr {
+  border: 0;
+  border-top: var(--rule-heavy) solid;
+  margin-block: 48px;
+}
+.prose img {
+  background: #fff;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose :is(th, td) {
+  border-top: 2px solid;
+  padding: 10px 20px 10px 0;
+  text-align: left;
+  vertical-align: top;
+}
+@container (max-width: 760px) {
+  .prose {
+    font-size: 18px;
+  }
+  .prose .code {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prose .code button {
+    margin: 0;
+  }
+}

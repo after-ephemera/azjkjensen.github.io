@@ -1,0 +1,34 @@
+---
+interface Props {
+  /** paper is loud, page is for reading, ink is the inverse of paper. */
+  tone?: 'paper' | 'page' | 'ink';
+  as?: 'section' | 'div' | 'main' | 'footer';
+  class?: string;
+  id?: string;
+}
+const { tone = 'paper', as: Tag = 'section', class: className, id } = Astro.props;
+---
+
+<Tag class:list={['panel', tone]} id={id}>
+  <div class:list={['wrap', className]}><slot /></div>
+</Tag>
+
+<style>
+  .panel {
+    --button: var(--ink);
+    --button-label: var(--paper);
+    padding-block: 56px 64px;
+  }
+  .page {
+    --button: var(--text);
+    --button-label: var(--page);
+    background: var(--page);
+    color: var(--text);
+  }
+  .ink {
+    --button: var(--paper);
+    --button-label: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>
