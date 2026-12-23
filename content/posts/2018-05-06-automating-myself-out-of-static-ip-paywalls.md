@@ -15,7 +15,7 @@ excerpt: ""
 
 For a while I had an itch to set up my own home server. Not Plex or Kodi or anything like that. I just wanted a machine that I could access from anywhere and tinker with. I am by no means a network genius though; thus the itch went unscratched. Until now.
 
-**Skip the prose and get to the code via this [Github repository](https://github.com/azjkjensen/cruiseshIP){:target="_blank"}.**
+**Skip the prose and get to the code via this [Github repository](https://github.com/after-ephemera/cruiseshIP){:target="_blank"}.**
 
 Let's start with a little background. 
 
@@ -37,8 +37,8 @@ The next step was to set up a server on a device (that didn't have all of my sch
 
 Finally I was at the point where I could write some code. Despite the research I had done I wasn't sure how often my IP address would change and I wanted to see if I could automate myself out of having to check it every day/month/few months. Some more reading and investigation led me to write this Python script, which I call cruiseshIP:
 
-<script src="https://gist.github.com/azjkjensen/44296f08dc85e012d1147f496292f4d2.js"></script>
-**Full code available at [github.com/azjkjensen/cruiseshIP](https://github.com/azjkjensen/cruiseshIP){:target="_blank"}**
+<script src="https://gist.github.com/after-ephemera/44296f08dc85e012d1147f496292f4d2.js"></script>
+**Full code available at [github.com/after-ephemera/cruiseshIP](https://github.com/after-ephemera/cruiseshIP){:target="_blank"}**
 
 My solution is simple. It uses the site [icanhazip.com](http://icanhazip.com){:target="_blank"} to determine my current IP address, and it compares that address with the previous one, written to a file. If they are the same, the script exits; but if they differ, it uses Python's standard library email module to send me an email** containing the new one.
 
@@ -54,4 +54,4 @@ This mini project provided me the opportunity to learn a little more about netwo
 
 --- 
 
-*To make things easy I've provided a ```setup.sh``` bash script to set up a cron job for you. Follow the instructions over on [the repository](https://github.com/azjkjensen/cruiseshIP){:target="_blank"} to get it set up on your local machine, and please [reach out to me](/about) with any improvements on my design.*
+*To make things easy I've provided a ```setup.sh``` bash script to set up a cron job for you. Follow the instructions over on [the repository](https://github.com/after-ephemera/cruiseshIP){:target="_blank"} to get it set up on your local machine, and please [reach out to me](/about) with any improvements on my design.*

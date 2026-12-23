@@ -12,6 +12,7 @@ npm run check    # types
 Astro keeps rendered posts between runs. After changing `src/lib/markdown.ts`, add `-- --force` once, as in `npm run dev -- --force`.
 
 - `content/posts/` holds the posts. The filename is the address, so `2024-01-10-2024-themes.md` is `/posts/2024-01-10-2024-themes/`.
+- `content/drafts/` holds drafts that stay on your machine. Git ignores it, because this repo is public, so back it up yourself. Move a file to `content/posts/` to publish it.
 - `content/about/_index.md` is the about page. New sections show up on their own.
 - `content/gists/` holds code from gists that posts embed.
 - [DESIGN.md](DESIGN.md) is the design system, including how to add a theme, a page or a cover.
@@ -29,7 +30,7 @@ draft: true
 ---
 ```
 
-Take out `draft` to publish. When you change a post later, add `updated: 2026-02-01` to show it and tell search engines. Posts in the `goals` or `reflection` categories show under "life", and the rest show under "work".
+Take out `draft` to publish. Anyone can read a draft in `content/posts/` on GitHub, so keep private ones in `content/drafts/`. When you change a post later, add `updated: 2026-02-01` to show it and tell search engines. Posts in the `goals` or `reflection` categories show under "life", and the rest show under "work".
 
 ## Counting visits
 

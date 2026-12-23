@@ -15,7 +15,7 @@ excerpt: ""
 
 *This post is the fifth in a series on mobile security where we are exploring the Android platform, how security is approached in a mobile context, and what that means for future mobile platforms like AR and VR. [part 1](/android-security-pt-1) [part 2](/android-security-pt-2) [part 3](/android-security-pt-3) [part 4](/android-security-pt-4)* 
 
-**Skip the prose and get to the code via [https://github.com/azjkjensen/android-encryption-starter](https://github.com/azjkjensen/android-encryption-starter){:target="_blank"}**
+**Skip the prose and get to the code via [https://github.com/after-ephemera/android-encryption-starter](https://github.com/after-ephemera/android-encryption-starter){:target="_blank"}**
 
 Cryptography: you know it's good, hope it happens, pray it works. But dealing with sensitive information is a topic that has been rising in popularity in recent years, and it's important to understand how encryption is used. As we review cryptographic storage in this post, we'll discuss app implementation specifics and end with a full example app that I have open-sourced to help you get started. There just aren't enough resources out there for how to implement data encryption on Android.
 
@@ -69,8 +69,8 @@ On Android version 9.0 and up, `KeyStore` offers support for "StrongBox" backed 
 ### conclusion
 Encryption is a fundamental security tool that is easy to use. In a mobile context encryption is crucial for authentication and data protection. As users become increasingly aware of privacy and security concerns, encryption lays the foundation for a deep level of security protection that is for the most part unmatched. As we move to a continuous-vision mobile experience, encryption will be one of the tools ensuring that users are protected while receiving meaningful experiences. 
 
-I've provided a full app example in a repository under GNU GPL at [https://github.com/azjkjensen/android-encryption-starter](https://github.com/azjkjensen/android-encryption-starter){:target="_blank"}, which demonstrates simple RSA encryption and decryption via these APIs. Feel free to use it as a starting point for your own experiments. 
+I've provided a full app example in a repository under GNU GPL at [https://github.com/after-ephemera/android-encryption-starter](https://github.com/after-ephemera/android-encryption-starter){:target="_blank"}, which demonstrates simple RSA encryption and decryption via these APIs. Feel free to use it as a starting point for your own experiments. 
 
-*_In this context secure hardware just means dedicated hardware for trusted execution, or a [Trusted Execution Environment (TEE)](https://en.wikipedia.org/wiki/Trusted_execution_environment){:target="_blank"}._
+\*_In this context secure hardware just means dedicated hardware for trusted execution, or a [Trusted Execution Environment (TEE)](https://en.wikipedia.org/wiki/Trusted_execution_environment)._
 
 **_A HAL is an interface definition for OEMs to manufacture their devices to play nicely with AOSP. Android provides the APIs to developers, and behind the scenes the manufacturer hooks those APIs to real drivers to enable new implementations while maintaining compatibility._

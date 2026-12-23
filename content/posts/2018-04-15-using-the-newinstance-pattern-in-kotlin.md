@@ -15,13 +15,13 @@ excerpt: ""
 
 Kotlin has a handful of fundamental differences from Java, not the least of which being the omission of static members and methods. This can cause a bit of a headache when trying to duplicate typical Android patterns using Android’s [newest official language](https://developer.android.com/kotlin/index.html){:target="_blank"}.
 
-**Skip the prose and get to the code via this [Github gist](https://gist.github.com/azjkjensen/cf094c79726bab08b68f01dcc2e82a71#file-myfragment-kt){:target="_blank"}.**
+**Skip the prose and get to the code via this [Github gist](https://gist.github.com/after-ephemera/cf094c79726bab08b68f01dcc2e82a71#file-myfragment-kt){:target="_blank"}.**
 
 ## Java Example
 
 In Java Android development it is common to add a static method called newInstance() to a fragment class like this:
 
-<script src="https://gist.github.com/azjkjensen/785ad31cd5c8ec96dac5d4c01e581c2c.js"></script>
+<script src="https://gist.github.com/after-ephemera/785ad31cd5c8ec96dac5d4c01e581c2c.js"></script>
 
 The API documentation [recommends following this pattern](https://developer.android.com/reference/android/app/Fragment.html){:target="_blank"} because it allows you to vertically separate the fragment from it’s hosting activity. It keeps your application components modular.
 
@@ -35,7 +35,7 @@ Kotlin introduces the [companion object](https://kotlinlang.org/docs/reference/o
 
 Here is how you might write fragment code in Kotlin:
 
-<script src="https://gist.github.com/azjkjensen/cf094c79726bab08b68f01dcc2e82a71.js"></script>
+<script src="https://gist.github.com/after-ephemera/cf094c79726bab08b68f01dcc2e82a71.js"></script>
 
 Voila! We’ve successfully accomplished the same purpose as our Java code above. The hosting activity can still use ```MyFragment.newInstance()```, maintaining modularity and reusability. The fragment doesn’t need to know about it’s calling activity and all information about creating the fragment is contained within its own code.
 

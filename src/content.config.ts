@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -5,7 +6,8 @@ import { z } from 'astro/zod';
 const flag = z.union([z.boolean(), z.enum(['true', 'false']).transform((v) => v === 'true')]);
 
 const posts = defineCollection({
-  loader: glob({ pattern: '*.md', base: './content/posts' }),
+  // content/drafts is ignored by git, because this repo is public.
+  loader: glob({ pattern: '{posts,drafts}/*.md', base: './content', generateId: ({ entry }) => basename(entry, '.md') }),
   schema: z
     .object({
       title: z.string(),
@@ -17,8 +19,7 @@ const posts = defineCollection({
       tags: z.array(z.string()).default([]),
       draft: flag.default(false),
     })
-    .refine((post) => post.draft || post.date, { message: 'A published post needs a date.', path: ['date'] })
-    .refine((post) => !post.updated || !post.date || post.updated >= post.date, { message: 'A post cannot be updated before its date.', path: ['updated'] }),
+    .refine((post) => post.draft || post.date, { message: 'A published post needs a date.', path: ['date'] }),
 });
 
 const about = defineCollection({

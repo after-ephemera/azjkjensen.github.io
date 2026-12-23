@@ -1,6 +1,6 @@
 import type { APIContext } from 'astro';
 import { getPosts, taxonomies, terms, type Post } from '../../../lib/posts';
-import { feed } from '../../../lib/rss';
+import { feed, postItem } from '../../../lib/rss';
 import { site } from '../../../site';
 
 export async function getStaticPaths() {
@@ -9,4 +9,4 @@ export async function getStaticPaths() {
 }
 
 export const GET = ({ params, props }: APIContext<{ posts: Post[] }>) =>
-  feed(`${params['term']} on ${site.name}`, `/${params['taxonomy']}/${params['term']}/`, props.posts);
+  feed(`${params['term']} on ${site.name}`, `/${params['taxonomy']}/${params['term']}/`, props.posts.map(postItem));

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { lifeCategories } from '../site';
 
@@ -20,24 +21,33 @@ export interface Post {
 }
 
 // Post dates carry Arizona or Central offsets. Arizona gives the day each one was written.
-const dayFormat = (timeZone: string) => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone });
-const arizonaDay = dayFormat('America/Phoenix');
-const utcDay = dayFormat('UTC');
-const DAY_MS = 86_400_000;
+const ARIZONA = 'America/Phoenix';
+const dayLabel = (date: Date, timeZone: string) =>
+  new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone }).format(date).replace('Sept', 'Sep');
+const isoDay = (date: Date, timeZone: string) => new Intl.DateTimeFormat('en-CA', { timeZone }).format(date);
 
-/** A date typed without a time is midnight UTC, which is still the day before in Arizona. */
-const dayLabel = (date: Date) => (date.getTime() % DAY_MS === 0 ? utcDay : arizonaDay).format(date).replace('Sept', 'Sep');
+/** A date typed without a time is midnight UTC, which is still the day before in Arizona. Parsing hides the difference, so read the source. */
+function zoneOf(entry: CollectionEntry<'posts'>, key: 'date' | 'updated') {
+  const source = readFileSync(entry.filePath!, 'utf8');
+  return new RegExp(`^${key}\\s*[:=]\\s*["']?\\d{4}-\\d{2}-\\d{2}["']?\\s*$`, 'm').test(source) ? 'UTC' : ARIZONA;
+}
 
 function toPost(entry: CollectionEntry<'posts'>): Post {
   const { title, description, categories, tags, draft, updated, date = new Date() } = entry.data;
+  const dateZone = zoneOf(entry, 'date');
+  const updatedZone = zoneOf(entry, 'updated');
+  if (updated && entry.data.date && isoDay(updated, updatedZone) < isoDay(date, dateZone)) {
+    throw new Error(`${entry.id}: a post cannot be updated before its date.`);
+  }
   return {
     id: entry.id,
     href: `/posts/${entry.id}/`,
     title,
     date,
-    dateLabel: entry.data.date ? dayLabel(date) : 'no date',
-    updated,
-    updatedLabel: updated && dayLabel(updated),
+    dateLabel: entry.data.date ? dayLabel(date, dateZone) : 'no date',
+    // An update on the day of the post can carry an earlier time than the post itself.
+    updated: updated && new Date(Math.max(updated.getTime(), date.getTime())),
+    updatedLabel: updated && dayLabel(updated, updatedZone),
     draft,
     minutes: Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 230)),
     side: categories.some((c) => lifeCategories.includes(c)) ? 'life' : 'work',
