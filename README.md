@@ -29,4 +29,8 @@ draft: true
 ---
 ```
 
-Take out `draft` to publish. Posts in the `goals` or `reflection` categories show under "life", and the rest show under "work".
+Take out `draft` to publish. When you change a post later, add `updated: 2026-02-01` to show it and tell search engines. Posts in the `goals` or `reflection` categories show under "life", and the rest show under "work".
+
+## Counting visits
+
+Visits are counted by [PostHog](https://posthog.com) without cookies or session recording. Put the project key in `posthog` in `src/site.ts`, and turn on "Enable cookieless tracking" under Project > Web analytics in PostHog's settings, or PostHog drops the visits. Only visits to jkjensen.me are counted, so local runs and previews are not.

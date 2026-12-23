@@ -49,6 +49,7 @@ export const postSchema = (post: Post) => ({
   url: url(post.href),
   image: [url(`/og/${post.id}.png`)],
   datePublished: post.date.toISOString(),
+  dateModified: (post.updated ?? post.date).toISOString(),
   inLanguage: 'en-us',
   articleSection: 'posts',
   keywords: post.tags,

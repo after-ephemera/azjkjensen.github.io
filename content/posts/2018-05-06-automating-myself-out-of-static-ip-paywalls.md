@@ -9,6 +9,7 @@ image:
   path: "../images/ship.png"
   thumbnail: "../images/ship-thumb.png"
 date: 2018-05-06T14:25:52-05:00
+description: "How I set up a home server without paying for a static IP, using a small Python script and a cron job that emails me when my address changes."
 excerpt: ""   
 ---
 

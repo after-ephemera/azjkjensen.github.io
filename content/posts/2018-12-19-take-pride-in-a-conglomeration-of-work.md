@@ -7,6 +7,7 @@ tags:
   - unity
   - android
 date: 2018-11-08T14:25:52-05:00
+description: "Why breadth deserves as much credit as depth, and how I try to work across many things mindfully instead of just staying busy."
 excerpt: ""
 ---
 

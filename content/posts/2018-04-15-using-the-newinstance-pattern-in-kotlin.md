@@ -9,6 +9,7 @@ image:
   path: "../images/kotlin-android.png"
   thumbnail: "../images/kotlin-android-thumb.png"
 date: 2018-04-05T14:25:52-05:00
+description: "How to write Android's newInstance() pattern in Kotlin, which has no static methods, by using a companion object. Includes the same fragment in Java."
 excerpt: ""
 ---
 

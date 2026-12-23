@@ -10,12 +10,15 @@ const posts = defineCollection({
     .object({
       title: z.string(),
       date: z.coerce.date().optional(),
+      /** Set by hand when a post changes in a way readers should know about. */
+      updated: z.coerce.date().optional(),
       description: z.string().optional(),
       categories: z.array(z.string()).default([]),
       tags: z.array(z.string()).default([]),
       draft: flag.default(false),
     })
-    .refine((post) => post.draft || post.date, { message: 'A published post needs a date.', path: ['date'] }),
+    .refine((post) => post.draft || post.date, { message: 'A published post needs a date.', path: ['date'] })
+    .refine((post) => !post.updated || !post.date || post.updated >= post.date, { message: 'A post cannot be updated before its date.', path: ['updated'] }),
 });
 
 const about = defineCollection({

@@ -5,6 +5,7 @@ categories:
 tags:
   - monthly-goals
 date: 2020-05-07T14:25:52-05:00
+description: "I ran 4 miles a day, 6 days a week, for a month. What it taught me about doing hard things, being bored and lasting longer than I expected."
 excerpt: ""
 ---
 

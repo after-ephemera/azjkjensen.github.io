@@ -6,6 +6,7 @@ categories:
 tags:
   - android
 date: 2019-03-05T08:25:52-05:00
+description: "How Android stores cryptographic keys. The keystore and keychain, the keymaster HAL, hardware-backed storage, and how to use them from an app."
 image: 
   path: "../images/crypto-storage.png"
   thumbnail: "../images/crypto-storage.png"

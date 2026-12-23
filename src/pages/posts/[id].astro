@@ -4,18 +4,23 @@ import Button from '../../components/Button.astro';
 import Comments from '../../components/Comments.astro';
 import Cover from '../../components/Cover.astro';
 import DraftLabel from '../../components/DraftLabel.astro';
+import HeadlineList from '../../components/HeadlineList.astro';
 import Panel from '../../components/Panel.astro';
 import Base from '../../layouts/Base.astro';
-import { getPosts, nextPost, summary } from '../../lib/posts';
+import { getPosts, nextPost, relatedPosts, summary } from '../../lib/posts';
 import { breadcrumbs, postSchema } from '../../lib/schema';
 import { author } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post, next: nextPost(posts, post) } }));
+  return posts.map((post) => {
+    const next = nextPost(posts, post);
+    return { params: { id: post.id }, props: { post, next, related: relatedPosts(posts, post, next) } };
+  });
 }
-const { post, next } = Astro.props;
+const { post, next, related } = Astro.props;
 const { Content, headings } = await render(post.entry);
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const contents = headings.filter((h) => h.depth === 2);
 ---
 
@@ -23,7 +28,7 @@ const contents = headings.filter((h) => h.depth === 2);
   title={post.draft ? `DRAFT ${post.title}` : post.title}
   description={summary(post)}
   image={`/og/${post.id}.png`}
-  article={{ published: post.date, tags: post.tags }}
+  article={{ published: post.date, updated: post.updated, tags: post.tags }}
   schema={[postSchema(post), breadcrumbs(['Posts', '/posts/'], [post.title, post.href])]}
 >
   <article>
@@ -33,6 +38,7 @@ const contents = headings.filter((h) => h.depth === 2);
       <h1 class="display">{post.title}</h1>
       <p class="facts">
         <time datetime={post.date.toISOString()}>{post.dateLabel}</time>
+        {post.updated && <span>updated <time datetime={post.updated.toISOString()}>{post.updatedLabel}</time></span>}
         <span>{post.minutes} min read</span>
         {post.categories.map((name) => <a href={`/categories/${name}/`}>{name}</a>)}
       </p>
@@ -59,6 +65,14 @@ const contents = headings.filter((h) => h.depth === 2);
         </footer>
       </div>
     </Panel>
+    {
+      related.length > 0 && (
+        <Panel tone="ink">
+          <h2 class="lead">Related posts</h2>
+          <HeadlineList items={related.map(({ href, title }) => `<a href="${href}">${escape(title)}</a>`)} />
+        </Panel>
+      )
+    }
   </article>
   <a class="next wrap" href={next.href}>
     <span class="meta">Next post</span>

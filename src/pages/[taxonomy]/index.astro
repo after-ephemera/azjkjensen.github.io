@@ -4,6 +4,7 @@ import PageTitle from '../../components/PageTitle.astro';
 import Base from '../../layouts/Base.astro';
 import { getPosts, taxonomies, terms } from '../../lib/posts';
 import { breadcrumbs } from '../../lib/schema';
+import { site } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -13,7 +14,10 @@ const { taxonomy } = Astro.params;
 const items = Astro.props.names.map((name) => `<a href="/${taxonomy}/${name}/">${name}</a>`);
 ---
 
-<Base title={taxonomy} feed={`/${taxonomy}/index.xml`} schema={[breadcrumbs([taxonomy, `/${taxonomy}/`])]}>
+<Base
+  title={taxonomy}
+  description={`All ${taxonomy} on ${site.name}, including ${Astro.props.names.slice(0, 5).join(', ')}.`}
+  feed={`/${taxonomy}/index.xml`} schema={[breadcrumbs([taxonomy, `/${taxonomy}/`])]}>
   <div class="wrap">
     <PageTitle title={taxonomy} />
     <HeadlineList items={items} />

@@ -28,7 +28,10 @@ const contact = sections.take('reach out');
 const { title } = entry.data;
 ---
 
-<Base title={title} feed="/about/index.xml" schema={[breadcrumbs(['About', '/about/'])]}>
+<Base
+  title={title}
+  description="Who Jk Jensen is. Work at Mysten Labs and Meta, the books that shaped it, life priorities, music and a few strong opinions."
+  feed="/about/index.xml" schema={[breadcrumbs(['About', '/about/'])]}>
   <header class="wrap">
     <div>
       <h1 class="display">{title}</h1>

@@ -5,6 +5,7 @@ categories:
 tags:
   - monthly-goals
 date: 2020-10-31T09:25:52-05:00
+description: "I recorded an interview with my parents every day for a month. What went wrong with the audio and video, and what I learned about them."
 image: 
   path: "../images/parents.png"
   thumbnail: "../images/parents.png"

@@ -7,6 +7,8 @@ export interface Post {
   title: string;
   date: Date;
   dateLabel: string;
+  updated: Date | undefined;
+  updatedLabel: string | undefined;
   minutes: number;
   side: 'work' | 'life';
   /** Only ever true in dev. */
@@ -18,21 +20,24 @@ export interface Post {
 }
 
 // Post dates carry Arizona or Central offsets. Arizona gives the day each one was written.
-const dayFormat = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'America/Phoenix',
-});
+const dayFormat = (timeZone: string) => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone });
+const arizonaDay = dayFormat('America/Phoenix');
+const utcDay = dayFormat('UTC');
+const DAY_MS = 86_400_000;
+
+/** A date typed without a time is midnight UTC, which is still the day before in Arizona. */
+const dayLabel = (date: Date) => (date.getTime() % DAY_MS === 0 ? utcDay : arizonaDay).format(date).replace('Sept', 'Sep');
 
 function toPost(entry: CollectionEntry<'posts'>): Post {
-  const { title, description, categories, tags, draft, date = new Date() } = entry.data;
+  const { title, description, categories, tags, draft, updated, date = new Date() } = entry.data;
   return {
     id: entry.id,
     href: `/posts/${entry.id}/`,
     title,
     date,
-    dateLabel: entry.data.date ? dayFormat.format(date).replace('Sept', 'Sep') : 'no date',
+    dateLabel: entry.data.date ? dayLabel(date) : 'no date',
+    updated,
+    updatedLabel: updated && dayLabel(updated),
     draft,
     minutes: Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 230)),
     side: categories.some((c) => lifeCategories.includes(c)) ? 'life' : 'work',
@@ -57,6 +62,24 @@ export function nextPost(posts: Post[], post: Post): Post {
   const sequel = part && posts.find((p) => p.id.endsWith(post.id.slice(11).replace(/\d+$/, String(Number(part[1]) + 1))));
   return sequel || posts[(posts.indexOf(post) + 1) % posts.length]!;
 }
+
+/** Posts that share tags or categories, closest first. A rare shared term counts for more than a common one. */
+export function relatedPosts(posts: Post[], post: Post, exclude: Post, limit = 4) {
+  const uses = new Map<string, number>();
+  for (const term of posts.flatMap(termsOf)) uses.set(term, (uses.get(term) ?? 0) + 1);
+  const own = new Set(termsOf(post));
+  const score = (other: Post) =>
+    termsOf(other)
+      .filter((term) => own.has(term))
+      .reduce((sum, term) => sum + 1 / uses.get(term)!, 0);
+  const gap = (other: Post) => Math.abs(other.date.getTime() - post.date.getTime());
+  return posts
+    .filter((other) => other !== post && other !== exclude && score(other) > 0)
+    .sort((a, b) => score(b) - score(a) || gap(a) - gap(b))
+    .slice(0, limit);
+}
+
+const termsOf = (post: Post) => [...new Set([...post.tags, ...post.categories])];
 
 const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x26': '&', '#x3C': '<' };
 

@@ -1,6 +1,7 @@
 +++
 title = 'redesign'
 date = 2023-09-26T19:56:46-07:00
+description = "Why I moved this site from Jekyll to Hugo in 2023, and what I hoped would come next."
 draft = false
 +++
 

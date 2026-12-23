@@ -7,6 +7,7 @@ tags:
   - unity
   - android
 date: 2019-01-07T14:25:52-05:00
+description: "A tour of the Android platform from the Linux kernel up through the HAL, ART, the framework and installed apps, and how its layers keep users safe."
 excerpt: ""
 ---
 

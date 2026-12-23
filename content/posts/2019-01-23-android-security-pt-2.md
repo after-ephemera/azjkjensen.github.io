@@ -6,6 +6,7 @@ categories:
 tags:
   - android
 date: 2019-01-23T08:25:52-05:00
+description: "How Android permissions work for users, for apps and inside the system, including protection levels, SELinux and where permissions are stored."
 image: 
   path: "../images/permissions.png"
   thumbnail: "../images/permissions.png"

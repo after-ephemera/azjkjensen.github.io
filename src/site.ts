@@ -4,6 +4,8 @@ export const site = {
   description:
     'Jk Jensen builds infrastructure systems at the intersection of emerging technology, security, and reliability. Long-form notes on trusted execution environments, privacy infrastructure, AI-era engineering, and the future of computing.',
   disqus: 'jkjensen',
+  /** The project key is public. Visits are not counted while it is empty. EU projects use https://eu.i.posthog.com. */
+  posthog: { key: 'phc_r5d2PDCdoQVXALdUHu6KeWcJjpkCVyR8urFtHTgeVYrv', host: 'https://us.i.posthog.com' },
 };
 
 export const author = {

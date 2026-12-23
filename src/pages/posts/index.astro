@@ -9,7 +9,10 @@ import { breadcrumbs } from '../../lib/schema';
 const posts = await getPosts();
 ---
 
-<Base title="writing" feed="/posts/index.xml" schema={[breadcrumbs(['Posts', '/posts/'])]}>
+<Base
+  title="writing"
+  description="Everything Jk Jensen has written, on security, infrastructure, AI-era engineering, keyboards, running and family."
+  feed="/posts/index.xml" schema={[breadcrumbs(['Posts', '/posts/'])]}>
   <div class="wrap">
     <PageTitle title="writing"><PostFilter /></PageTitle>
     <PostGrid posts={posts} />

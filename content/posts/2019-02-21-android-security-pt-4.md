@@ -5,7 +5,8 @@ categories:
   - research
 tags:
   - android
-date: 2019-02-05T08:25:52-05:00
+date: 2019-02-21T08:25:52-05:00
+description: "How PKI and TLS protect network traffic on Android, why compromised certificate authorities are a problem, and what DNSSEC and pinning can add."
 image: 
   path: "../images/network-security.png"
   thumbnail: "../images/network-security.png"

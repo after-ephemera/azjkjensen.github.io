@@ -4,6 +4,7 @@ import PostGrid from '../../../components/PostGrid.astro';
 import Base from '../../../layouts/Base.astro';
 import { getPosts, taxonomies, terms } from '../../../lib/posts';
 import { breadcrumbs } from '../../../lib/schema';
+import { author } from '../../../site';
 
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -11,12 +12,18 @@ export async function getStaticPaths() {
 }
 const { taxonomy, term } = Astro.params;
 const path = `/${taxonomy}/${term}/`;
+const { posts } = Astro.props;
+const titles = posts.slice(0, 2).map((post) => post.title).join(' and ');
+const description = `${posts.length === 1 ? 'A post' : `${posts.length} posts`} by ${author.name} about ${term.replace(/-/g, ' ')}${posts.length > 2 ? ', including' : '.'} ${titles}.`;
 ---
 
-<Base title={term} feed={`${path}index.xml`} schema={[breadcrumbs([taxonomy, `/${taxonomy}/`], [term, path])]}>
+<Base
+  title={term}
+  description={description}
+  feed={`${path}index.xml`} schema={[breadcrumbs([taxonomy, `/${taxonomy}/`], [term, path])]}>
   <div class="wrap">
     <PageTitle title={term}><a class="quiet-link" href={`/${taxonomy}/`}>all {taxonomy}</a></PageTitle>
-    <PostGrid posts={Astro.props.posts} />
+    <PostGrid posts={posts} />
   </div>
 </Base>
 

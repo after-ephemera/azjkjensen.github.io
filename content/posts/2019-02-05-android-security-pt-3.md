@@ -6,6 +6,7 @@ categories:
 tags:
   - android
 date: 2019-02-05T08:25:52-05:00
+description: "What happens when Android installs an app. What is inside an APK, what code signing does and does not guarantee, and how the installer splits up the work."
 image: 
   path: "../images/packages.png"
   thumbnail: "../images/packages.png"

@@ -5,7 +5,8 @@ categories:
   - research
 tags:
   - android
-date: 2019-03-05T08:25:52-05:00
+date: 2019-03-29T08:25:52-05:00
+description: "How Android protects a device from someone who is holding it, through disk encryption, a locked bootloader, recovery mode and the lockscreen."
 image: 
   path: "../images/device_security.jpg"
   thumbnail: "../images/device_security.jpg"
